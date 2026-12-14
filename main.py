@@ -23,13 +23,11 @@ class Calculator(QWidget):
         self.label = QLabel("Калькулятор")
         self.layout.addWidget(self.label)
 
-        # Поле вывода (только для чтения)
         self.display = QLineEdit()
         self.display.setReadOnly(True)
         self.display.setPlaceholderText("0")
         self.layout.addWidget(self.display)
 
-        # Сетка кнопок как в примере
         buttons = (
             ("7", "8", "9", "/"),
             ("4", "5", "6", "*"),
@@ -75,7 +73,6 @@ class Valutes(QWidget):
     def __init__(self):
         super().__init__()
 
-        # Курсы валют к рублю
         self.rates = {
             "USD": 90.0,
             "EUR": 98.0,
@@ -119,7 +116,7 @@ class Valutes(QWidget):
             amount = float(self.amount_field.text())
             frm = self.from_combo.currentText()
             to = self.to_combo.currentText()
-            # Сначала переводим в рубли, потом из рублей в нужную валюту
+
             result = amount * self.rates[frm] / self.rates[to]
             self.result_field.setText(f"{result:.2f} {to}")
         except ValueError:
@@ -176,8 +173,7 @@ class MainWindow(QMainWindow):
         self.setCentralWidget(self.tabs)
 
 
-if __name__ == "__main__":
-    app = QApplication(sys.argv)
-    window = MainWindow()
-    window.show()
-    sys.exit(app.exec())
+app = QApplication(sys.argv)
+window = MainWindow()
+window.show()
+sys.exit(app.exec())
